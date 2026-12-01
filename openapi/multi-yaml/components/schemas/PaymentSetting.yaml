@@ -37,6 +37,7 @@ properties:
     type: boolean
     example: false
   platform_wallet_account:
-    description: wether this account is configured as platform_wallet_account
+    description: "Deprecated and no longer used. The platform sub account (`platform_sub_account: true`) acts as the platform wallet account."
+    deprecated: true
     type: boolean
     example: false

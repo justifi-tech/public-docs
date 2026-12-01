@@ -36,7 +36,7 @@ const token = await getToken();
 ### Generate a web component token
 To render the web component you need to generate a web component token. This is a short lived token which is meant to grant short term, fine grained access. The Tokenize Payment Method web component requires the role of `write:tokenize:{accountId}` with the sub account id you are saving the payment method for. 
 
-*Note: Consider setting up a [Platform Wallet Account](https://docs.justifi.tech/api-spec#tag/Platform-Wallet-Accounts) if your customers will use payment methods accross different sub accounts on your platform.*
+*Note: Consider using your platform sub account as a [Platform Wallet Account](https://docs.justifi.tech/api-spec#tag/Platform-Wallet-Accounts) if your customers will use payment methods across different sub accounts on your platform.*
 ```
 async function getWebComponentToken(token, accountId) {
   const response = await fetch('https://api.justifi.ai/v1/web_component_tokens', {

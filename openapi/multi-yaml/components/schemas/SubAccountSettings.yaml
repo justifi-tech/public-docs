@@ -48,7 +48,8 @@ properties:
         type: boolean
         example: false
       platform_wallet_account:
-        description: platform_wallet_account feature enabled
+        description: "Deprecated and no longer used. The platform sub account (`platform_sub_account: true`) acts as the platform wallet account."
+        deprecated: true
         type: boolean
         example: false
   payouts:
