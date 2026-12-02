@@ -37,7 +37,7 @@ properties:
     format: uuid
     example: acc_xyz
   platform_sub_account:
-    description: true if this is the platform's own sub account, the one the platform uses to take payments as a business itself (one per mode, live and test); false for every other sub account
+    description: true if this is the platform's own sub account, the one the platform uses to take payments as a business itself (one per mode, live and test); false for every other sub account. This sub account also serves as the platform's wallet account for sharing payment methods across sub accounts.
     type: boolean
     example: false
   payout_account_id:

@@ -113,13 +113,11 @@ tags:
       This feature enables you to maintain a single source of stored payment methods while processing payments through different sub accounts.
 
       ## Enable a Platform Wallet Account
-      *Note: You can choose a sub account as your platform_wallet_account once it is underwritten and enabled for payments.*
-
-      Contact us at [customer_success@justifi.tech](mailto:customer_success@justifi.tech) to enable the `platform_wallet_account` setting for your designated platform wallet account.
+      Your platform sub account is your platform wallet account, and no extra setting is needed. Store payment methods and payment method groups on your platform sub account, and they can be used by any sub account on the same platform.
 
       ## Key Features
-      Once enabled, you can:
-      - Store payment methods in the designated platform wallet account
+      With your platform sub account, you can:
+      - Store payment methods in your platform sub account
       - Use these payment methods across your platform's sub accounts
       - Group payment methods for easier management using [PaymentMethodGroups](https://docs.justifi.tech/api-spec#tag/Payment-Method-Groups), to associate multiple payment methods to your customer
 
@@ -226,7 +224,7 @@ tags:
 
       ## Important Notes
       - Header Requirements:
-        - Use **platform wallet account ID** for:
+        - Use your **platform sub account ID** (your platform wallet account) for:
           - Creating/managing payment methods
           - Creating/managing payment method groups
         - Use **processing sub account ID** for:
