@@ -673,6 +673,8 @@ x-webhooks:
     $ref: events/dispute_evidence.yaml
   payouts:
     $ref: events/payouts.yaml
+  payout_holds:
+    $ref: events/payout_holds.yaml
   sub_accounts:
     $ref: events/sub_accounts.yaml
   application_fee_rates:

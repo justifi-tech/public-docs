@@ -34,6 +34,8 @@ We will publish the following events:
 - payout.paid
 - payout.failed
 - proceeds.payout.created
+- payout_hold.created
+- payout_hold.updated
 - sub_account.updated
 - application_fee_rate.created
 - application_fee_rate.updated
@@ -47,10 +49,21 @@ We will publish the following events:
 - document.uploaded
 - bank_account.created
 - checkout.created
+- checkout.updated
 - checkout.completed
 - checkout.completion.succeeded
 - checkout.completion.failed
+- checkout.completion.processing
 - account.payment_setting.updated
 - account.payout_setting.updated
 - terminal_order.created
 - terminal_order.updated
+- report.scheduled
+- report.processing
+- report.completed
+- report.failed
+- report.canceled
+- forwarding_request.completed
+- forwarding_request.failed
+
+Payables events (`payables.*`) are listed under [Payables Events](https://docs.justifi.tech/api-spec#tag/Payables-Events).
