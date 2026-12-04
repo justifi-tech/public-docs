@@ -1,0 +1,24 @@
+post:
+  description: |
+    Received for the following events: payout_hold.created, payout_hold.updated
+
+    `payout_hold.created` is published when a hold is placed on a sub account's payouts, including the
+    automatic hold placed after its first payment. `payout_hold.updated` is published when a hold's
+    `start_date` or `end_date` changes. No event is published when a hold expires; use `end_date` to
+    know when it stops applying.
+  tags:
+    - Events
+  operationId: payoutHoldEvent
+  summary: Payout Holds
+  requestBody:
+    content:
+      application/json:
+        schema:
+          allOf:
+            - $ref: ../components/schemas/Event.yaml
+            - properties:
+                data:
+                  $ref: ../components/schemas/PayoutHold.yaml
+  responses:
+    "200":
+      description: Return a 200 status to indicate that the data was received successfully. You must respond within 5 seconds.

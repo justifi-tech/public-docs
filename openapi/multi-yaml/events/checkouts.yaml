@@ -1,6 +1,6 @@
 post:
   description: |
-    Received for the following events: checkout.created, checkout.completed
+    Received for the following events: checkout.created, checkout.updated, checkout.completed
   tags:
     - Events
   operationId: checkoutEvent
