@@ -24,7 +24,7 @@ properties:
         nullable: true
       customer_id:
         deprecated: true
-        description: Please use [payment method groups](#tag/Payment-Method-Groups) instead.
+        description: use [payment method groups](#tag/Payment-Method-Groups) instead
         type: string
         example: "cust_123abc"
         nullable: true

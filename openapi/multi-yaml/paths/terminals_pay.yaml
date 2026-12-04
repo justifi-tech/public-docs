@@ -18,7 +18,7 @@ post:
               format: uuid
               example: pi_abc123
               description: |
-                id for the payment intent which you want to process via terminal; use `checkout_id` instead
+                use `checkout_id` instead
             checkout_id:
               type: string
               format: uuid
