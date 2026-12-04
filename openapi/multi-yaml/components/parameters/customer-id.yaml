@@ -6,4 +6,4 @@ required: false
 deprecated: true
 example: "cust_123xyz"
 description: |
-  filter records which are associated with a customer. Please use [payment method groups](#tag/Payment-Method-Groups) instead.
+  filter records which are associated with a customer. Use [payment method groups](#tag/Payment-Method-Groups) instead.
