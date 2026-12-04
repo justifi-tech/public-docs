@@ -40,8 +40,10 @@ post:
             business_type:
               type: string
               enum: [for_profit, non_profit, government_entity, individual]
-              description: (deprecated) use classification instead - see [classification mapping table](https://docs.justifi.tech/api-spec#tag/Business)
+              description: use classification instead - see [classification mapping table](https://docs.justifi.tech/api-spec#tag/Business)
+              deprecated: true
             business_structure:
+              deprecated: true
               type: string
               enum:
                 [
@@ -59,7 +61,7 @@ post:
                   government_instrumentality,
                   tax_exempt_government_instrumentality,
                 ]
-              description: (deprecated) use classification instead - see [classification mapping table](https://docs.justifi.tech/api-spec#tag/Business)
+              description: use classification instead - see [classification mapping table](https://docs.justifi.tech/api-spec#tag/Business)
             classification:
               type: string
               enum:

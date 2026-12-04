@@ -13,11 +13,12 @@ post:
         schema:
           properties:
             payment_intent_id:
+              deprecated: true
               type: string
               format: uuid
               example: pi_abc123
               description: |
-                (deprecated, use checkout id) id for the payment intent which you want to process via terminal
+                id for the payment intent which you want to process via terminal; use `checkout_id` instead
             checkout_id:
               type: string
               format: uuid

@@ -54,11 +54,13 @@ properties:
     type: array
     description: list of associated application fee rates
   processing_ready:
-    description: sub account ready for processing
+    description: use account `status` to determine when account is enabled for payment processing
+    deprecated: true
     type: boolean
     example: false
   payout_ready:
-    description: sub account ready for payouts
+    description: use `payouts.enabled` from [Get Sub Account Settings](#operation/GetSubAccountSettings) to determine when account is enabled for payouts
+    deprecated: true
     type: boolean
     example: false
   related_accounts:
