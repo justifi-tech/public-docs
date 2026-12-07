@@ -40,7 +40,9 @@ properties:
   business_type:
     type: string
     enum: [for_profit, non_profit, government_entity, individual]
+    deprecated: true
   business_structure:
+    deprecated: true
     type: string
     enum:
       [

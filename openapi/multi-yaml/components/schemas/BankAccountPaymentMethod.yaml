@@ -3,7 +3,8 @@ properties:
   bank_account:
     $ref: ./BankAccount.yaml
   customer_id:
-    description: customer_id is a deprecated field. Please use our payment method groups instead.
+    deprecated: true
+    description: use [payment method groups](#tag/Payment-Method-Groups) instead
     type: string
     example: "cust_xyz"
     nullable: true

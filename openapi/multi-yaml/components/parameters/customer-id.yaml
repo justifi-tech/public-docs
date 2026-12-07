@@ -3,6 +3,7 @@ name: customer_id
 schema:
   type: string
 required: false
+deprecated: true
 example: "cust_123xyz"
 description: |
-  Note: customer_id is a deprecated field. Please use our payment method groups instead. filter records which are associated with a customer.
+  filter records which are associated with a customer. Use [payment method groups](#tag/Payment-Method-Groups) instead.

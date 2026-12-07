@@ -1,5 +1,6 @@
 post:
-  summary: Create a Sub Account (deprecated)
+  deprecated: true
+  summary: Create a Sub Account
   description: |
     **We no longer allow new platforms to use this API. To onboard a customer so they can process payments use [Hosted Onboarding](https://docs.justifi.tech/api-spec#tag/Hosted-Onboarding) or [Onboarding via API](https://docs.justifi.tech/api-spec#tag/Onboarding-via-API) instead.
     During the onboarding process a sub account will automatically created for your customer.**

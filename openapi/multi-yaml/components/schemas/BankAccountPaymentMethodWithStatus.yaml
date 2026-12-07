@@ -29,6 +29,7 @@ properties:
   bank_account:
     $ref: ./BankAccount.yaml
   customer_id:
+    deprecated: true
     description: id of the customer associated with the payment method
     type: string
     example: "cust_xyz"
