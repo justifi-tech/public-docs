@@ -5,7 +5,7 @@ To onboard a new business via hosted onboarding:
 2. Create a business
 3. Generate a web component token
 4. Include JustiFi Hosted Onboarding in your application
-5. (optional) Listen to success/fail message
+5. (optional) Listen for onboarding messages
 6. Check the underwriting status of the sub account connected to the business
 
 ### 1. Get an access token
@@ -76,32 +76,69 @@ const webComponentToken = await getWebComponentToken(token, business.id);
 ```
 
 ### 4. Include JustiFi Hosted Onboarding in your application
-To present the JustiFi hosted onboarding form to your user, create an iframe with with the following source:\
+To present the JustiFi hosted onboarding form to your user, create an iframe with the following source:\
 `https://components.justifi.ai/onboarding?business_id=BUSINESS_ID&web_component_token=WEB_COMPONENT_TOKEN`,\
 where `BUSINESS_ID` is the `business_id` that was created in step 2 and `WEB_COMPONENT_TOKEN` is the `access_token` that was created in step 3.\
 This iframe will present your user with a multi-step form where they can enter the business and financial information needed for approval. Upon submission, a success message will display.
 
+Optionally, add a `completed_redirect_url` parameter to send your user to a page of your own once the form is submitted:\
+`https://components.justifi.ai/onboarding?business_id=BUSINESS_ID&web_component_token=WEB_COMPONENT_TOKEN&completed_redirect_url=ENCODED_URL`,\
+where `ENCODED_URL` is a URL-encoded absolute URL on your platform. Without it, the iframe shows JustiFi's own confirmation screen.
+
 <!-- (*Note: Passing a `sub_account_id` to the iframe instead of a `business_id` is still supported but will be deprecated soon*)} -->
 
 
-### 5. (optional) Listen to success/fail message
+### 5. (optional) Listen for onboarding messages
 
-#### Listen to success/fail message
+The hosted onboarding iframe posts a message to the parent window when onboarding completes, and whenever the form raises an error. This allows your platform to take a next step, for example closing a modal, redirecting to another page, or showing your own error state.
+
 ```js
-const handleOnboardingCompletion = (e) => {
-  const { eventType } = e.data;
-  if (eventType === 'submitSuccess') {
+const JUSTIFI_ORIGIN = 'https://components.justifi.ai';
+
+const handleOnboardingMessage = (e) => {
+  // The iframe posts with targetOrigin '*', so check the origin yourself.
+  if (e.origin !== JUSTIFI_ORIGIN) return;
+
+  const { eventType, data } = e.data || {};
+
+  if (eventType === 'justifi.onboarding.completed') {
+    // data.response is the provisioning API response
     // Handle successful onboarding
   }
-  if (eventType === 'submitFailure') {
-    // Handle failed onboarding
+
+  if (eventType === 'justifi.onboarding.error') {
+    // data is { message, errorCode, severity }
+    // Not every error is a failed submission - see below
   }
 };
 
-window.addEventListener('message', handleOnboardingCompletion);
+window.addEventListener('message', handleOnboardingMessage);
 ```
 
-When the onboarding is completed, success or failure, the JustiFi iframe will send a postMessage. This allows your platform to take a next step, for example closing a modal, or redirecting to another page.
+#### The messages
+
+| `e.data.eventType` | Sent when | `e.data.data` |
+|---|---|---|
+| `justifi.onboarding.completed` | Your user submitted the form and provisioning succeeded | `{ response }`, the provisioning API response |
+| `justifi.onboarding.error` | The form raised an error, not only on a failed submission | `{ message, errorCode, severity }` |
+
+A failed submission does **not** send `justifi.onboarding.completed`. It sends `justifi.onboarding.error`.
+
+#### Handling `justifi.onboarding.error`
+
+This message is sent for every error the form surfaces, including ones that are not a failed submission. Branch on `errorCode` and `severity` rather than treating every error as terminal.
+
+| `errorCode` | `severity` | What happened |
+|---|---|---|
+| `missing-props` | `error` | The iframe URL is missing `business_id` or `web_component_token` |
+| `not-authenticated` | `error` | The web component token is invalid or has expired. Generate a new one (step 3) and reload the iframe |
+| `provisioning-already-requested` | `info` | This business has already been submitted for provisioning. This is not a failure, check the sub account status instead (step 6) |
+| `invalid-parameter` | `error` | The API rejected a value in the request |
+| `fetch-error` | `error` | Any other API failure, including a failed provisioning submission. The iframe displays the message to your user |
+
+#### Redirecting after completion
+
+On success the iframe navigates itself away, to JustiFi's confirmation screen by default, or to the `completed_redirect_url` you passed in step 4. The `justifi.onboarding.completed` message is posted before that navigation, so you can use the message, the redirect, or both.
 
 ### 6. Check the underwriting status of the sub account connected to the business
 
