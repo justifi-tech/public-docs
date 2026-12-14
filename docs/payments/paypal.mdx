@@ -66,7 +66,7 @@ so you learn the outcome even when your customer has left your page.
 Because no JustiFi payment is created, the checkout is your record of the transaction:
 
 - Store the checkout id. There is no payment id to pass to the [Payments API](https://docs.justifi.tech/api-spec#tag/Payments).
-- Subscribe to `checkout.completed`, `checkout.completion.succeeded` and `checkout.completion.failed`.
+- Subscribe to `checkout.completed`, `checkout.completion.succeeded`, `checkout.completion.failed` and `checkout.refunded`.
   No [payment events](https://docs.justifi.tech/api-spec#tag/Events/operation/paymentEvent) are sent.
 
 ### The checkout completion
@@ -130,6 +130,7 @@ The refund is issued through PayPal.
 - A refund larger than the amount left to refund fails with a `422` and the error code `invalid_refund_amount`.
 - The `fees` parameter is not applied.
 - No refund (`re_...`) is created. The checkout refund (`chr_...`) is your record of the refund.
+- A [`checkout.refunded` event](https://docs.justifi.tech/api-spec#tag/Events/operation/checkoutRefundEvent) is sent when the refund succeeds. If the refund is `pending`, the event is sent once PayPal completes it. The event is also sent when PayPal reverses a payment.
 
 ## Fees
 

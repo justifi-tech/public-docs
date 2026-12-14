@@ -64,6 +64,6 @@ post:
               - $ref: ../components/schemas/Envelope.yaml
               - properties:
                   type:
-                    example: checkout_completion
+                    example: checkout_refund
                   data:
                     $ref: ../components/schemas/CheckoutRefund.yaml

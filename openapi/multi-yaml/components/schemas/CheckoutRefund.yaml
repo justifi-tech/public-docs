@@ -6,8 +6,8 @@ properties:
     example: chr_xyz
   checkout_id:
     type: string
-    format: uuid
     description: id of the checkout for this refund
+    example: cho_xyz
   status:
     type: string
     enum: [succeeded, failed, pending]
@@ -21,6 +21,14 @@ properties:
     type: integer
     example: 4900
     description: the amount requested to refund (or full checkout amount)
+  refund_error_code:
+    type: string
+    example: gateway_error
+    description: when refund fails, related error code
+  refund_error_description:
+    type: string
+    example: The refund could not be processed
+    description: when refund fails, related error description
   returned_fees:
     type: array
     description: |
