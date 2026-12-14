@@ -54,6 +54,7 @@ We will publish the following events:
 - checkout.completion.succeeded
 - checkout.completion.failed
 - checkout.completion.processing
+- checkout.refunded
 - account.payment_setting.updated
 - account.payout_setting.updated
 - terminal_order.created
