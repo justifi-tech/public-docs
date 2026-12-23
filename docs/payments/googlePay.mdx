@@ -17,7 +17,7 @@ Google Pay™ is not available in the [Tokenize Payment Method web component](ht
 - Use one of the JustiFi Checkout options ([Hosted Checkout](https://docs.justifi.tech/checkouts/hosted-checkout),
   [Unified Fintech Checkout](https://docs.justifi.tech/web-components/payment-facilitation/unified-fintech-checkout%E2%84%A2)
   or [Modular Checkout](https://docs.justifi.tech/web-components/modular-checkout/introduction) web component)
-- If embedding your checkout in a native Android app via `WebView`, see [Android WebView Integration](#android-webview-integration) for additional host-app requirements.
+- If embedding your checkout in a native Android app via `WebView`, see [Android WebView Integration](#android-webview-integration) for additional host-app requirements and production approval steps.
 
 ## Implementation Resources
 
@@ -64,6 +64,8 @@ JustiFi will create a payment method record (ID starting with `pm_`) for each tr
 
 If you are embedding your checkout page inside a native Android application via `WebView`, additional host-app configuration is required. The Payment Request API — which Google Pay™ uses on Android — is disabled by default in `WebView` and must be enabled by the host app. This is **not** required for users accessing your checkout via Android Chrome or other mobile browsers.
 
+Google Pay™ in an Android `WebView` is currently supported with the [Modular Checkout](https://docs.justifi.tech/web-components/modular-checkout/introduction) web component only. See [Configure the checkout](#configure-the-checkout).
+
 ### End-user device requirements
 
 For Google Pay™ to work in an Android `WebView`, the user's device must have:
@@ -91,7 +93,13 @@ Add the following `<queries>` entries to your `AndroidManifest.xml` so the `WebV
 
 ### Enable Payment Request on the WebView
 
-Using the [`androidx.webkit`](https://developer.android.com/jetpack/androidx/releases/webkit) compatibility library, opt the `WebView` in to the Payment Request API:
+Add the [`androidx.webkit`](https://developer.android.com/jetpack/androidx/releases/webkit) compatibility library (version 1.14.0 or newer):
+
+```kotlin
+implementation("androidx.webkit:webkit:1.14.0")
+```
+
+Then opt the `WebView` in to the Payment Request API and add `GOOGLE_PAY_SUPPORTED` to its user agent:
 
 ```kotlin
 import androidx.webkit.WebSettingsCompat
@@ -101,7 +109,51 @@ webView.settings.javaScriptEnabled = true
 if (WebViewFeature.isFeatureSupported(WebViewFeature.PAYMENT_REQUEST)) {
     WebSettingsCompat.setPaymentRequestEnabled(webView.settings, true)
 }
+webView.settings.userAgentString = "${webView.settings.userAgentString} GOOGLE_PAY_SUPPORTED"
 ```
+
+Do not route `WebView` requests through a third-party HTTP client with `shouldInterceptRequest`. Google does not support this for Google Pay™.
+
+#### React Native
+
+If your app uses [`react-native-webview`](https://github.com/react-native-webview/react-native-webview), add the same manifest `<queries>` entries above and set these props:
+
+```jsx
+<WebView
+  source={{ uri: checkoutUrl }}
+  paymentRequestEnabled={true}
+  applicationNameForUserAgent="GOOGLE_PAY_SUPPORTED"
+/>
+```
+
+### Configure the checkout
+
+In the page your app loads, use `@justifi/webcomponents` 6.13.5 or newer and set `use-native-payment-request` on the Google Pay™ sub component. This makes the checkout open the Google Pay™ sheet through the Payment Request API, which is the only way Google Pay™ can open inside a `WebView`.
+
+```html
+<justifi-modular-checkout
+  auth-token="your-auth-token"
+  checkout-id="your-checkout-id"
+>
+  <justifi-google-pay use-native-payment-request="true" />
+</justifi-modular-checkout>
+```
+
+Set it only when the page runs inside your app. Regular browsers should keep the default.
+
+If your page sends a `Cross-Origin-Opener-Policy` header, use `same-origin-allow-popups` rather than `same-origin`.
+
+### Production approval
+
+To use Google Pay™ in production inside your app, you must register your app in your own [Google Pay & Wallet Console](https://pay.google.com/business/console). Without approval, Google Pay™ fails in production with error `OR_BIBED_15`. This is not required for testing with `environment="TEST"`.
+
+1. In the console, go to **Google Pay API → Integrations → Integrate with your Android app**, find your app and click **Manage**.
+   - Only apps published on Google Play under the same Google account appear here. If yours isn't listed, invite your Google Play Console owner or admin to the Google Pay & Wallet Console and sign in as that user.
+2. Select **Integration type: Gateway**.
+3. Upload screenshots of Google Pay™ working in your app in the test environment, then click **Save** and **Submit for approval**.
+4. Let JustiFi support know when you have submitted, so we can help move the review along.
+
+JustiFi does not need access to your console, and you do not need access to ours. You do not need JustiFi's Google merchant ID, and you should not add the merchant ID your console gives you anywhere in the checkout. Payments still run through JustiFi's merchant ID on the checkout page; your console registration only approves your app.
 
 ### Debugging
 
